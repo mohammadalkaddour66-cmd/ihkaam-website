@@ -6,7 +6,7 @@ import { makeXlsx, readXlsx, readXlsxSheets } from './xlsx.js'
 import { buildPdf } from './pdf.js'
 import { reasonWithLam, reasonPlain } from './reason.js'
 import { parseStudentsText, parseStudentsFile, rowsToStudents, sampleXlsx, SAMPLE_HEADER, SAMPLE_MALE, SAMPLE_FEMALE, normalizeGender, sheetGender } from './bulk.js'
-import { studentOpts, usesDefaultBody } from '../../components/tools/cert/model.js'
+import { studentOpts, usesDefaultBody, singleTemplate, PRESETS, SINGLE_DEFAULT } from '../../components/tools/cert/model.js'
 import { fillTemplate, finishBody, insertToken, inspectTemplate, femaleSuggestions, replaceWord, normVar, valsOf, DEFAULT_TPL, newTemplate } from './template.js'
 
 const S = (o) => ({ name: '', gender: '', vars: {}, ...o })
@@ -164,6 +164,33 @@ test('template: ملء الصيغة، وسقوط المتغير الفارغ م�
   /* طالب بلا إنجاز: تسقط المقدمة «تقديراً لإنجازه:» كلها فلا تبقى معلّقة */
   assert.equal(fill('هذه الشهادة تقديراً لإنجازه: [الإنجاز] بتقدير [التقدير]', {}), '')
   assert.equal(fill('هذه الشهادة تقديراً لإنجازه: [الإنجاز] بتقدير [التقدير]', { التقدير: 'امتياز' }), 'بتقدير امتياز')
+})
+
+test('template: متغير فارغ في وسط الجملة لا يترك كلماتٍ مبتورة', () => {
+  const base = 'شارك في تحدي الفجر'
+  assert.equal(fill(`${base} وصلّى [الأيام] يوماً`, {}), '')
+  assert.equal(fill(`${base}، وصلّى [الأيام] يوماً`, {}), base + '،')
+  assert.equal(fill(`${base}، وصلّى [الأيام] يوماً، بارك الله فيه`, {}), `${base}، بارك الله فيه`)
+  assert.equal(fill(`${base}، وصلّى [الأيام] يوماً`, { الأيام: '12' }), `${base}، وصلّى 12 يوماً`)
+  assert.equal(fill('حفظ [الإنجاز] كاملاً، بارك الله فيه', {}), 'بارك الله فيه')
+  assert.equal(fill('صلّى [الأيام] يوماً، وبدرجة [الدرجة]', { الدرجة: '90' }), 'بدرجة 90')
+  assert.equal(fill('صلّى [الأيام] يوماً بتقدير [التقدير]', { التقدير: 'امتياز' }), 'بتقدير امتياز')
+  assert.equal(fill('حفظ [الإنجاز] سورة [السورة]', { السورة: 'الملك' }), 'سورة الملك') // كلمة واحدة تمهّد للتالي: تبقى
+  assert.equal(finishBody(fill(`${base}، وصلّى [الأيام] يوماً`, {}), '.'), base + '.')
+})
+
+test('model: شهادة واحدة بقالب الفجر تتبع الجنس، وما يكتبه المدير يغلب', () => {
+  const P = PRESETS.fajr
+  const base = { text: {}, datePos: 'bottom' }
+  const of = (single, gender) => {
+    const t = studentOpts(base, { name: 'س', gender, vars: {} }, [singleTemplate(single, P.ready)]).text
+    return [t.intro, t.body, t.dua]
+  }
+  assert.deepEqual(of(P.single, 'f'), ['تُمنح هذه الشهادة للبطلة', 'أتمّت صلاة الفجر 40 يوماً كاملة.', 'بارك الله فيها وثبّتها على صلاة الفجر.'])
+  assert.deepEqual(of(P.single, 'm'), ['تُمنح هذه الشهادة للبطل', 'أتمّ صلاة الفجر 40 يوماً كاملة.', 'بارك الله فيه وثبّته على صلاة الفجر.'])
+  assert.deepEqual(of({ ...P.single, body: 'نص المدير', dua: '' }, 'f').slice(1), ['نص المدير.', ''])
+  const plain = singleTemplate(PRESETS.hifz.single, PRESETS.hifz.ready)
+  assert.deepEqual([plain.f, plain.fi, plain.fd], [SINGLE_DEFAULT.f, null, null])
 })
 
 test('template: الجملة الجاهزة بلا حقول ولا عبارات مرتبطة بأعمدة', () => {

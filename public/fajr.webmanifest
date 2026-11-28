@@ -1,0 +1,18 @@
+{
+  "id": "/fajr",
+  "name": "رجال الفجر",
+  "short_name": "رجال الفجر",
+  "description": "تحدي صلاة الفجر للأطفال من إحكام",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/fajr",
+  "scope": "/fajr",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    { "src": "/tools/fajr/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/tools/fajr/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/tools/fajr/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

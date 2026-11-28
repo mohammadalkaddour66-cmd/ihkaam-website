@@ -4,6 +4,7 @@
    ══════════════════════════════════════════════════════════════════ */
 import { valsOf, normVar, fillTemplate, finishBody, inspectTemplate, DEFAULT_TPL } from '../../../tools/files/template.js'
 import { reasonPlain } from '../../../tools/files/reason.js'
+import { FAJR_CERT } from '../../../tools/fajr/core.js'
 
 export const ACH = 'الإنجاز'
 
@@ -13,6 +14,44 @@ export const SINGLE_DEFAULT = {
   f: 'هذه الشهادة تقديراً لحفظها جزء عمّ كاملاً',
 }
 const ACH_KEY = normVar(ACH)
+
+/* القوالب الجاهزة: كلٌّ يملأ نصوص «شهادة واحدة» وصيغة «التوليد الجماعي» معاً، وكلها تُعدَّل بعده.
+   null = الصيغة التلقائية. وready: نصوص «شهادة واحدة» الجاهزة لكل جنس، تظهر ما دام المدير لم يكتب غيرها.
+   وcolor: لون القالب ما دام المدير لم يختر لوناً. */
+export const PRESETS = {
+  hifz: {
+    label: 'تقدير وحفظ',
+    single: { title: '', body: null, intro: null, dua: null },
+    template: { name: 'الصيغة 1' },
+  },
+  fajr: {
+    label: 'بطل من رجال الفجر',
+    color: FAJR_CERT.color,
+    single: { title: FAJR_CERT.title, body: null, intro: null, dua: null },
+    ready: {
+      m: { body: FAJR_CERT.body, intro: FAJR_CERT.intro, dua: FAJR_CERT.dua },
+      f: { body: FAJR_CERT.female.body, intro: FAJR_CERT.female.intro, dua: FAJR_CERT.female.dua },
+    },
+    template: {
+      name: 'رجال الفجر', title: FAJR_CERT.title,
+      m: FAJR_CERT.bulk, f: FAJR_CERT.female.bulk,
+      mi: FAJR_CERT.intro, fi: FAJR_CERT.female.intro,
+      md: FAJR_CERT.dua, fd: FAJR_CERT.female.dua,
+      fTouched: true,
+    },
+  },
+}
+
+/* صيغة «شهادة واحدة»: ما كتبه المدير يغلب، وإلا فالنص الجاهز للقالب بحسب الجنس، وإلا الصيغة التلقائية */
+export function singleTemplate(single, ready) {
+  const pick = (g, k, fallback) => single[k] ?? ready?.[g][k] ?? fallback
+  return {
+    id: 'single', name: '', title: single.title, fOk: true,
+    m: pick('m', 'body', SINGLE_DEFAULT.m), f: pick('f', 'body', SINGLE_DEFAULT.f),
+    mi: pick('m', 'intro', null), fi: pick('f', 'intro', null),
+    md: pick('m', 'dua', null), fd: pick('f', 'dua', null),
+  }
+}
 
 /* مثال يظهر في المعاينة قبل أن يكتب المدير شيئاً، فيرى الشهادة من أول لحظة */
 export const SAMPLE_NAME = 'عبد الله محمد أحمد'

@@ -79,6 +79,12 @@ export function formatGregorian(str, { withYear = true, months = GREGORIAN_MONTH
   return `${d.getUTCDate()} ${months[d.getUTCMonth()]}${withYear ? ` ${d.getUTCFullYear()}` : ''}`
 }
 
+/** «8/2/2027»: يوم/شهر/سنة بالأرقام */
+export function formatNumeric(str) {
+  const d = parseDate(str)
+  return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`
+}
+
 /**
  * بداية شهر هجري وطوله بحسب تقويم أم القرى.
  * @returns {{start:string, days:number}}

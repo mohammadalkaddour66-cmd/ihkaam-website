@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "e0758a346233a4e5",
-    "lastmod": "2026-11-21"
+    "hash": "bbf0c81f41500a49",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam": {
-    "hash": "d2476c15c01434bd",
-    "lastmod": "2026-11-21"
+    "hash": "c2cd73632514f863",
+    "lastmod": "2026-11-28"
   },
   "/about": {
-    "hash": "47378aa2d82b7670",
-    "lastmod": "2026-11-21"
+    "hash": "36ccd7a3d27dff75",
+    "lastmod": "2026-11-28"
   },
   "/contact": {
     "hash": "02de59bf24c87924",
@@ -40,247 +40,251 @@
     "lastmod": "2026-11-19"
   },
   "/blog/how-long-to-memorize-quran": {
-    "hash": "a280a8c2a21288e0",
+    "hash": "dec31062d9ee3d71",
     "lastmod": "2026-11-13"
   },
   "/blog/quran-review-schedule": {
-    "hash": "2c79bd981e556ed8",
+    "hash": "f2826ecf1ae2d2a5",
     "lastmod": "2026-11-13"
   },
   "/blog/first-90-days-director": {
-    "hash": "4cbbface103a39b6",
+    "hash": "4afdf639cb4790ec",
     "lastmod": "2026-11-13"
   },
   "/blog/why-centers-fail-to-scale": {
-    "hash": "23221aabbf2cf414",
+    "hash": "9b8b9bafd95a779b",
     "lastmod": "2026-11-13"
   },
   "/blog/delivering-bad-news-to-parents": {
-    "hash": "f76c1417293f93d2",
+    "hash": "7048bcbb2a4f41f8",
     "lastmod": "2026-11-13"
   },
   "/blog/digital-transformation-quran-centers": {
-    "hash": "411a62135125de16",
+    "hash": "13252ef3f83f9ac4",
     "lastmod": "2026-11-13"
   },
   "/blog/reading-recitation-data": {
-    "hash": "0537123b85cfa1a0",
+    "hash": "4d9f406d75bda276",
     "lastmod": "2026-11-13"
   },
   "/blog/reputation-as-marketing": {
-    "hash": "404d7b641b58a604",
+    "hash": "07969f146dc89cd2",
     "lastmod": "2026-11-13"
   },
   "/blog/motivating-teachers": {
-    "hash": "dd0a353a32846085",
+    "hash": "f74b9ab55906e5c1",
     "lastmod": "2026-11-13"
   },
   "/blog/setting-tuition-fees": {
-    "hash": "ce54ce69f976720c",
+    "hash": "2ebe9b0851bf57fc",
     "lastmod": "2026-11-13"
   },
   "/blog/weekly-memorization-plan": {
-    "hash": "dda9f31efe38ca8c",
+    "hash": "33b118036900ba37",
     "lastmod": "2026-11-13"
   },
   "/blog/fair-recitation-system": {
-    "hash": "485a16ffb4836f57",
+    "hash": "10adeb9373baad38",
     "lastmod": "2026-11-13"
   },
   "/blog/handling-chronic-absentees": {
-    "hash": "48f8241d322044e4",
+    "hash": "60902218bf620914",
     "lastmod": "2026-11-13"
   },
   "/blog/organizing-circles-medium-center": {
-    "hash": "00a21a1e616e9e2a",
+    "hash": "7473c4a4ea602fea",
     "lastmod": "2026-11-13"
   },
   "/blog/angry-parent-trust-moment": {
-    "hash": "0fd885fdf9bdfba2",
+    "hash": "6ee046c2297d6501",
     "lastmod": "2026-11-13"
   },
   "/blog/how-to-know-teacher-is-working": {
-    "hash": "d805818844b60976",
+    "hash": "b9b089833fcbfcab",
     "lastmod": "2026-11-13"
   },
   "/blog/financial-chaos-not-money": {
-    "hash": "f289ac3bde82cdf8",
+    "hash": "c17cac1a27c6a9d3",
     "lastmod": "2026-11-13"
   },
   "/blog/monthly-reports-time-trap": {
-    "hash": "ac9cbcf2a2643a3b",
+    "hash": "13876a2812bf0d00",
     "lastmod": "2026-11-13"
   },
   "/blog/why-students-leave": {
-    "hash": "e80c25a7198f5af2",
+    "hash": "e94579d3027f7948",
     "lastmod": "2026-11-13"
   },
   "/ihkaam/features/admin": {
-    "hash": "2353632c0abaf9b1",
-    "lastmod": "2026-11-21"
+    "hash": "b923854c14bf514a",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/academic": {
-    "hash": "6a53f06222780773",
-    "lastmod": "2026-11-21"
+    "hash": "8188a1211170da56",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/daily": {
-    "hash": "bed3da0a1685b293",
-    "lastmod": "2026-11-21"
+    "hash": "c2eb2b8220038814",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/insights": {
-    "hash": "e51fcc4987a465a9",
-    "lastmod": "2026-11-21"
+    "hash": "3288afcbbaf96c84",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/parents": {
-    "hash": "98aa134bfe07d7b2",
-    "lastmod": "2026-11-21"
+    "hash": "23098a15cdf8c9e2",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/reports": {
-    "hash": "25f1497553b425e5",
-    "lastmod": "2026-11-21"
+    "hash": "4188df7ec5500c58",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/library": {
-    "hash": "64a3f2cd6aee198a",
-    "lastmod": "2026-11-20"
+    "hash": "653199702470539d",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/exams": {
-    "hash": "97407275834965ea",
-    "lastmod": "2026-11-20"
+    "hash": "8fad002c8568f4ff",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/features/messages": {
-    "hash": "9df5404c00ad49ad",
-    "lastmod": "2026-11-20"
+    "hash": "d86647fa0be52707",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/addons/finance": {
-    "hash": "9e57fa6ab6015165",
-    "lastmod": "2026-11-20"
+    "hash": "a10ae2256b904a87",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/addons/subjects": {
-    "hash": "b355af1ca24aaac0",
-    "lastmod": "2026-11-20"
+    "hash": "e6c59f527a81d8b2",
+    "lastmod": "2026-11-28"
   },
   "/ihkaam/addons/star": {
-    "hash": "09fc549eb4d2ae37",
-    "lastmod": "2026-11-20"
+    "hash": "ce9126fbd881f304",
+    "lastmod": "2026-11-28"
   },
   "/tools": {
-    "hash": "5cb2b37b654d15b4",
-    "lastmod": "2026-11-21"
+    "hash": "d986b47b1efedc30",
+    "lastmod": "2026-11-28"
+  },
+  "/fajr": {
+    "hash": "be5c1cdc446540ef",
+    "lastmod": "2026-11-28"
   },
   "/tools/hifz-plan": {
-    "hash": "9197ac8fbfe6c377",
-    "lastmod": "2026-11-21"
+    "hash": "4a16f80896f6adc7",
+    "lastmod": "2026-11-28"
   },
   "/tools/review-plan": {
-    "hash": "75137c53f5717748",
-    "lastmod": "2026-11-21"
+    "hash": "d67163f6ecda2134",
+    "lastmod": "2026-11-28"
   },
   "/tools/khatm-calculator": {
-    "hash": "62d9167dd669c14d",
-    "lastmod": "2026-11-21"
+    "hash": "301868211c261f59",
+    "lastmod": "2026-11-28"
   },
   "/tools/certificate": {
-    "hash": "50c9c64912c00817",
-    "lastmod": "2026-11-21"
+    "hash": "5048d72d00ee968c",
+    "lastmod": "2026-11-28"
   },
   "/help": {
     "hash": "3141f9380956d600",
     "lastmod": "2026-11-20"
   },
   "/help/login": {
-    "hash": "4ed52d7ea02b9a94",
-    "lastmod": "2026-11-21"
+    "hash": "eb83e1e90fef0081",
+    "lastmod": "2026-11-28"
   },
   "/help/dashboard-overview": {
-    "hash": "d205d4290b98c614",
-    "lastmod": "2026-11-21"
+    "hash": "c71fffe98068e81c",
+    "lastmod": "2026-11-28"
   },
   "/help/signup": {
-    "hash": "7fea4f1d6f96cc48",
-    "lastmod": "2026-11-21"
+    "hash": "441b1c449ad972bf",
+    "lastmod": "2026-11-28"
   },
   "/help/payment": {
-    "hash": "6e385fc948300a7d",
-    "lastmod": "2026-11-21"
+    "hash": "f86060df9cf09c45",
+    "lastmod": "2026-11-28"
   },
   "/help/install-home-screen": {
-    "hash": "6ecb1b03da759200",
-    "lastmod": "2026-11-21"
+    "hash": "b13a31f8201ef7e8",
+    "lastmod": "2026-11-28"
   },
   "/help/moving-student-data": {
-    "hash": "4d102289283b847a",
-    "lastmod": "2026-11-21"
+    "hash": "5a1b559b93c69871",
+    "lastmod": "2026-11-28"
   },
   "/help/student-registration": {
-    "hash": "1fb188522a4b6f71",
-    "lastmod": "2026-11-21"
+    "hash": "2aa120dec791b031",
+    "lastmod": "2026-11-28"
   },
   "/help/groups-management": {
-    "hash": "c1457ab81a3f557d",
-    "lastmod": "2026-11-21"
+    "hash": "700012f5590986c4",
+    "lastmod": "2026-11-28"
   },
   "/help/student-transfer": {
-    "hash": "54606774d0064537",
-    "lastmod": "2026-11-21"
+    "hash": "109ffc9ce39f36d7",
+    "lastmod": "2026-11-28"
   },
   "/help/attendance-batch": {
-    "hash": "3c74dd2e2bb7c5f4",
-    "lastmod": "2026-11-21"
+    "hash": "ec96dba1c893b59a",
+    "lastmod": "2026-11-28"
   },
   "/help/attendance-staff": {
-    "hash": "a0814c06ddab312a",
-    "lastmod": "2026-11-21"
+    "hash": "a7491cc193967050",
+    "lastmod": "2026-11-28"
   },
   "/help/daily-recitation": {
-    "hash": "9a94a73cf464ef75",
-    "lastmod": "2026-11-21"
+    "hash": "17cc367f98298ad4",
+    "lastmod": "2026-11-28"
   },
   "/help/tests": {
-    "hash": "af38e3e7bfc39495",
-    "lastmod": "2026-11-21"
+    "hash": "56c0f0ecc2582f80",
+    "lastmod": "2026-11-28"
   },
   "/help/exam-queue": {
-    "hash": "05baccb2e5d49ada",
-    "lastmod": "2026-11-21"
+    "hash": "d1b5d75ead08f934",
+    "lastmod": "2026-11-28"
   },
   "/help/monthly-eval": {
-    "hash": "68f5de16248b8ddc",
-    "lastmod": "2026-11-21"
+    "hash": "35890ebe4d9f11f6",
+    "lastmod": "2026-11-28"
   },
   "/help/finance-tuitions": {
-    "hash": "43f285096447ae43",
-    "lastmod": "2026-11-21"
+    "hash": "5cfde69973f5a40f",
+    "lastmod": "2026-11-28"
   },
   "/help/finance-ledger": {
-    "hash": "d1883119386b6dd7",
-    "lastmod": "2026-11-21"
+    "hash": "6c025d46bad4c32c",
+    "lastmod": "2026-11-28"
   },
   "/help/reports-overview": {
-    "hash": "b1ca86787acf7bab",
-    "lastmod": "2026-11-21"
+    "hash": "9deabd9aa0de9966",
+    "lastmod": "2026-11-28"
   },
   "/help/archiving": {
-    "hash": "55eba2ad977aabe5",
-    "lastmod": "2026-11-21"
+    "hash": "087339b0332b7915",
+    "lastmod": "2026-11-28"
   },
   "/help/parent-portal": {
-    "hash": "a48308b02597bcd1",
-    "lastmod": "2026-11-21"
+    "hash": "a49f1d9adb20dd92",
+    "lastmod": "2026-11-28"
   },
   "/help/staff-management": {
-    "hash": "6e59128debc7c6cb",
-    "lastmod": "2026-11-21"
+    "hash": "852539215f92360d",
+    "lastmod": "2026-11-28"
   },
   "/help/star-of-week": {
-    "hash": "a51feb7917c1a016",
-    "lastmod": "2026-11-21"
+    "hash": "c96c5005b0c45ac5",
+    "lastmod": "2026-11-28"
   },
   "/help/smart-insights": {
-    "hash": "dc4a2ac2fbdbe885",
-    "lastmod": "2026-11-21"
+    "hash": "302b738e8ec37c75",
+    "lastmod": "2026-11-28"
   },
   "/help/insights-metrics": {
-    "hash": "83674df08bc94b4f",
-    "lastmod": "2026-11-21"
+    "hash": "775bf593e3651298",
+    "lastmod": "2026-11-28"
   }
 }

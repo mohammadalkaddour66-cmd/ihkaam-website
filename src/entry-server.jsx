@@ -5,7 +5,7 @@ import { SITE, ROUTE_SEO, buildTitle, clampDescription, blogSeo } from './config
 import { BLOG_POSTS, BLOG_CATEGORIES, countWords } from './data/blogContent'
 import { FEATURES, CORE, ADDONS } from './data/featureDetails'
 import { CATEGORIES, ARTICLES } from './data/helpContent'
-import { TOOLS, TOOLS_HUB, getTool } from './config/tools'
+import { TOOLS, TOOLS_HUB } from './config/tools'
 import { ADDON_FEATURES, videosForPath, isoDuration } from './data/videos'
 
 /* ══════════════════════════════════════════════════════════════════
@@ -193,6 +193,7 @@ function pageGraph(path, meta) {
     crumbs([HOME, ['منصة إحكام', path]]),
   ]
 
+  let m
   if (ROUTE_SEO[path]) {
     const type  = path === '/about' ? 'AboutPage' : path === '/contact' ? 'ContactPage' : 'WebPage'
     const extra = type === 'WebPage' ? {} : { mainEntity: ORG_REF }
@@ -219,7 +220,6 @@ function pageGraph(path, meta) {
     crumbs([HOME, ['المدونة', path]]),
   ]
 
-  let m
   if ((m = path.match(/^\/blog\/([^/]+)$/))) {
     const post = BLOG_POSTS.find(p => p.slug === m[1])
     if (!post) return null
@@ -247,9 +247,8 @@ function pageGraph(path, meta) {
     crumbs([HOME, [TOOLS_HUB.name, path]]),
   ]
 
-  if ((m = path.match(/^\/tools\/([^/]+)$/))) {
-    const t = getTool(m[1])
-    if (!t) return null
+  const t = TOOLS.find(x => x.path === path)
+  if (t) {
     return [
       webPage('WebPage', path, meta, { mainEntity: { '@id': `${abs(path)}#app` } }),
       {

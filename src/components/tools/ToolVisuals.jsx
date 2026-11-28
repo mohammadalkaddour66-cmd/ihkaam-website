@@ -1,4 +1,5 @@
-import { CalendarDays, RefreshCcw, BookOpen, Award } from 'lucide-react'
+import { CalendarDays, RefreshCcw, BookOpen, Award, Sunrise, Lock } from 'lucide-react'
+import Sky from './fajr/Sky.jsx'
 
 /* رسوم الأدوات: كل أداة تُرى مخرَجاً قبل أن تُقرأ وصفاً (قاعدة «التصميم يشرح
    قبل النص»). الأمثلة فيها حسابٌ حقيقي من الأدوات نفسها على بيانات المصحف،
@@ -12,6 +13,7 @@ const INK = '#0B3B33'
 const card = { background: '#FFFFFF', boxShadow: 'var(--shadow-lg), inset 0 0 0 1px var(--line-warm)' }
 
 const GLYPHS = {
+  fajr: Sunrise,
   'hifz-plan': CalendarDays,
   'review-plan': RefreshCcw,
   'khatm-calculator': BookOpen,
@@ -25,6 +27,32 @@ export function ToolGlyph({ slug, size = 'md' }) {
     <span className={`${box} grid place-items-center`} style={{ background: INK, boxShadow: 'inset 0 0 0 1px rgba(224,181,98,.35)' }} aria-hidden>
       <I size={size === 'lg' ? 26 : 20} color="#E0B562" />
     </span>
+  )
+}
+
+/* ── لوحة رجال الفجر: تسعة أيام منجزة من أربعة عشر ── */
+const FAJR_DONE = [0, 1, 2, 3, 5, 6, 7, 8, 9]
+export function FajrVisual() {
+  return (
+    <div className="rounded-[24px] overflow-hidden" style={card} aria-hidden>
+      <Sky total={14} done={FAJR_DONE} className="!rounded-none">
+        <div className="text-center pt-5 pb-[112px]" style={{ textShadow: '0 2px 12px rgba(4,19,15,.95)' }}>
+          <div className="text-[13px] font-bold" style={{ color: '#E0B562' }}>رجال الفجر</div>
+          <div className="font-black text-[26px]" style={{ color: '#FFFDF6' }}>9 من 14</div>
+        </div>
+      </Sky>
+      <div className="grid grid-cols-7 gap-1.5 p-3.5" style={{ background: '#F8F5EC' }}>
+        {Array.from({ length: 14 }, (_, i) => {
+          const done = FAJR_DONE.includes(i)
+          return (
+            <div key={i} className="h-9 rounded-lg grid place-items-center text-[11px] font-bold"
+              style={done ? { background: INK, color: '#E0B562' } : i === 10 ? { background: '#fff', color: INK, boxShadow: 'inset 0 0 0 2px #E0B562' } : { background: '#EFEADD', color: '#8F8370' }}>
+              {done ? <Sunrise size={15} /> : i > 10 ? <Lock size={11} /> : i + 1}
+            </div>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 

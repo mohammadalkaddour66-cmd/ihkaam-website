@@ -20,7 +20,7 @@
    ══════════════════════════════════════════════════════════════════ */
 import { C, font, fitText, khatam, patternFill, ensureFonts, drawCredit } from './canvasKit'
 import { juzOrdinal, JUZ_NAMES } from './format'
-import { formatHijri, formatGregorian, GREGORIAN_MONTHS_LEVANT } from '../../tools/quran/dates.js'
+import { formatHijri, formatGregorian, formatNumeric, hijriParts, GREGORIAN_MONTHS_LEVANT } from '../../tools/quran/dates.js'
 import { reasonWithLam, reasonPlain } from '../../tools/files/reason.js'
 
 export const CERT_W = 2339
@@ -45,7 +45,7 @@ export const DESIGNS = [
 ]
 const DESIGN_BY_ID = Object.fromEntries(DESIGNS.map((d) => [d.id, d]))
 
-export const TITLES = ['شهادة تقدير', 'شهادة شكر وتقدير', 'شهادة إتمام حفظ', 'شهادة تفوّق', 'شهادة فخر']
+export const TITLES = ['شهادة تقدير', 'شهادة شكر وتقدير', 'شهادة إتمام حفظ', 'شهادة تفوّق', 'شهادة فخر', 'بطل من رجال الفجر']
 
 /* نصوص الرأس الجاهزة: تُملأ في الحقل الحر ويعدّلها المستخدم كما يشاء */
 export const KICKERS = [
@@ -99,11 +99,12 @@ export function achievementText(a, g, raw = false) {
   }
 }
 
-export function dateText(date, mode) {
+export function dateText(date, mode, numeric = false) {
   if (!date) return ''
-  const h = formatHijri(date)
-  /* الشهر الميلادي بالاسم الشامي: «24 تشرين الثاني 2026م» لا «24 نوفمبر» */
-  const gr = `${formatGregorian(date, { months: GREGORIAN_MONTHS_LEVANT })}م`
+  const hijri = numeric ? hijriParts(date) : null
+  const h = numeric ? `${hijri.d}/${hijri.m}/${hijri.y}هـ` : formatHijri(date)
+  /* الشهر الميلادي بالاسم الشامي: «24 تشرين الثاني 2026م» لا «24 نوفمبر». و«رجال الفجر» بالأرقام */
+  const gr = `${numeric ? formatNumeric(date) : formatGregorian(date, { months: GREGORIAN_MONTHS_LEVANT })}م`
   if (mode === 'hijri') return h
   if (mode === 'gregorian') return gr
   return `${h}، الموافق ${gr}`
@@ -115,7 +116,7 @@ export function certificateLines(o) {
   const inst = o.institute?.trim() || 'المعهد'
   const intro = `يمنح ${inst} ${w.student}`
   const halaqa = o.halaqa?.trim() ? ` في حلقة ${o.halaqa.trim()}` : ''
-  const date = dateText(o.date, o.dateMode)
+  const date = dateText(o.date, o.dateMode, o.dateNumeric)
   /* التاريخ أسفل الشهادة (الافتراضي): «حُرّر في الرياض بتاريخ …». داخل المتن: تتصل به جملة المتن بفاصلة. */
   const inline = o.datePos === 'inline'
   const place = o.place?.trim()
@@ -432,8 +433,12 @@ export async function drawCertificate(canvas, o) {
 
     if (T.title.trim()) {
       const tt = text(T.title.trim(), { weight: 700, max: S(150), min: S(72) })
-      add(tt.size * 0.95, 22, (y) => { ctx.font = font(700, tt.size); ctx.fillStyle = P.title; ctx.fillText(tt.lines[0], cx, y + tt.size * 0.78) }, 'title')
-      add(24, 62, (y) => ornamentLine(ctx, cx, y + 12, 300 * sc, P.frame))
+      /* ذيول الحروف (ر، ج، ل) تنزل تحت السطر: يُقاس نزولها فعلاً ويُترك بعدها فراغ ثابت
+         لا يضيق مع التباعد، فلا تلتصق الزينة بالعنوان */
+      ctx.font = font(700, tt.size)
+      const drop = Math.max(tt.size * 0.17, ctx.measureText(tt.lines[0]).actualBoundingBoxDescent || tt.size * 0.32)
+      add(tt.size * 0.78 + drop + S(30), 12, (y) => { ctx.font = font(700, tt.size); ctx.fillStyle = P.title; ctx.fillText(tt.lines[0], cx, y + tt.size * 0.78) }, 'title')
+      add(24, 56, (y) => ornamentLine(ctx, cx, y + 12, 300 * sc, P.frame))
     }
 
     if (T.intro.trim()) {

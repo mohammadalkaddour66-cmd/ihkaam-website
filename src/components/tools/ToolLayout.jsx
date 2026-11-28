@@ -138,7 +138,7 @@ export default function ToolLayout({ tool, lead, visual, children, method, faq }
           </div>
           <div>
             <h2 className="font-black text-[19px] text-[#1A2E28] mb-4">أدوات أخرى مجانية</h2>
-            <div className="grid sm:grid-cols-3 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3">
               {others.map((t) => (
                 <Link key={t.slug} to={t.path} className="group rounded-[20px] p-5 block transition-transform hover:-translate-y-1"
                   style={{ background: '#FFFFFF', boxShadow: 'var(--shadow-sm), inset 0 0 0 1px var(--line-warm)' }}>

@@ -3,8 +3,10 @@
    (make-og-covers.mjs): خلفية كريمية وإطار ذهبي وخط قمرة. تُشغَّل يدوياً حين
    تُضاف أداة أو يتغيّر اسمها، والصور تُودَع في public/og/tools/:
 
-       node scripts/make-og-tools.mjs
+       node scripts/make-og-tools.mjs          كل الصور
+       node scripts/make-og-tools.mjs fajr     صورةٌ بعينها
 
+   «رجال الفجر» لها صورة بهويّتها (lib/og-fajr.mjs).
    تحتاج Playwright (متصفح محلي)، فلا تعمل في البناء.
    ══════════════════════════════════════════════════════════════════ */
 import fs from 'node:fs'
@@ -13,6 +15,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { TOOLS, TOOLS_HUB } from '../src/config/tools.js'
+import { fajrHtml } from './lib/og-fajr.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT = path.join(ROOT, 'public', 'og', 'tools')
@@ -62,14 +65,16 @@ fs.mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
-  for (const it of items) {
+  const only = process.argv[2]
+  for (const it of items.filter((x) => !only || x.slug === only)) {
+    const fajr = it.slug === 'fajr'
     const tmp = path.join(os.tmpdir(), `ihkaam-og-tool-${it.slug}.html`)
-    fs.writeFileSync(tmp, html(it))
-    await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' })
+    fs.writeFileSync(tmp, fajr ? await fajrHtml({ root: ROOT, file, esc, sub: it.sub, url: it.url }) : html(it))
+    await page.goto(pathToFileURL(tmp).href, { waitUntil: 'networkidle' })
     fs.rmSync(tmp)
     await page.evaluate(() => document.fonts.ready)
     const target = path.join(OUT, `${it.slug}.jpg`)
-    await page.screenshot({ path: target, type: 'jpeg', quality: 84 })
+    await page.screenshot({ path: target, type: 'jpeg', quality: fajr ? 90 : 84 })
     console.log('✓', path.relative(ROOT, target))
   }
 } finally {

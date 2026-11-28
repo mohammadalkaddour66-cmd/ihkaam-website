@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronDown, Sparkles, Printer, FileDown, ImageDown, ShieldC
 import PageMeta from '../components/layout/PageMeta'
 import Crumbs from '../components/layout/Crumbs'
 import { TrustChips } from '../components/tools/ToolLayout'
-import { HifzVisual, ReviewVisual, KhatmVisual, CertificateVisual, ToolGlyph } from '../components/tools/ToolVisuals'
+import { FajrVisual, HifzVisual, ReviewVisual, KhatmVisual, CertificateVisual, ToolGlyph } from '../components/tools/ToolVisuals'
 import { SITE } from '../config/seo'
 import { TOOLS, TOOLS_HUB, TOOL_CREDIT } from '../config/tools'
 
@@ -11,13 +11,14 @@ import { TOOLS, TOOLS_HUB, TOOL_CREDIT } from '../config/tools'
 
 
 const TOOL_VISUALS = {
+  fajr: FajrVisual,
   'hifz-plan': HifzVisual,
   'review-plan': ReviewVisual,
   'khatm-calculator': KhatmVisual,
   certificate: CertificateVisual,
 }
 
-const SHARE_TEXT = `أدوات مجانية لمعلمي القرآن ومديري الحلقات: خطة الحفظ، وجدول المراجعة، وحاسبة الختم، وشهادة الحفظ.\n${SITE.origin}${TOOLS_HUB.path}`
+const SHARE_TEXT = `أدوات مجانية لمعلمي القرآن ومديري الحلقات والأهل: تحدي الفجر للأطفال، وخطة الحفظ، وجدول المراجعة، وحاسبة الختم، وشهادة الحفظ.\n${SITE.origin}${TOOLS_HUB.path}`
 
 const WHY = [
   { icon: ShieldCheck, t: 'لا يغادر شيء جهازك', d: 'لا تسجيل ولا إنشاء حساب. كل العمليات تجري في متصفحك، واسم الطالب وشعار المعهد لا يُرسلان إلى أي خادم.' },
@@ -28,7 +29,7 @@ const WHY = [
 const FAQ = [
   { q: 'هل الأدوات مجانية فعلاً؟', a: 'نعم، كلها مجانية بلا تسجيل ولا حدّ لعدد المرات. في أسفل كل جدول أو صورة أو شهادة سطر صغير يذكر أنها أُعدّت بأداة من إحكام، ولا شيء غيره.' },
   { q: 'هل تعمل على الهاتف؟', a: 'نعم. افتح الأداة من متصفح الهاتف، وزر الصورة يفتح المشاركة مباشرة فترسلها على واتساب. والطباعة وPDF تعمل من الحاسوب والهاتف معاً.' },
-  { q: 'هل تُحفظ خططي لأعود إليها؟', a: 'لا تُحفظ، لأن شيئاً لا يُرسَل إلينا أصلاً. اطبع الجدول أو احفظه PDF أو صورة. وإن أردت سجلاً يحفظ خطة كل طالب وتسميعه يوماً بيوم، فهذا ما يفعله نظام إحكام.' },
+  { q: 'هل تُحفظ خططي لأعود إليها؟', a: 'لا تُحفظ، لأن شيئاً لا يُرسَل إلينا أصلاً (ولوحة «رجال الفجر» تبقى في متصفحك وحده). اطبع الجدول أو احفظه PDF أو صورة. وإن أردت سجلاً يحفظ خطة كل طالب وتسميعه يوماً بيوم، فهذا ما يفعله نظام إحكام.' },
   { q: 'وجدت خطأ في آية أو صفحة، ماذا أفعل؟', a: 'راسلنا من صفحة التواصل بالأداة والمدخلات التي استعملتها، ونراجع الحساب على المصحف ونصلحه.' },
 ]
 
@@ -65,7 +66,7 @@ export default function ToolsHub() {
               أدوات مجانية <span className="title-mark">لمعلم القرآن ومدير الحلقة</span>
             </h1>
             <p className="text-[17px] leading-[1.95] text-[#4A5D56] mb-6">
-              خطة حفظ بالتاريخ والآيات، وجدول مراجعة يمرّ على المحفوظ كله، وحاسبة للختم والورد اليومي، وشهادة تقدير باسم معهدك. كل أداة تعطيك جدولاً تطبعه، أو PDF، أو صورة ترسلها لولي الأمر على واتساب.
+              تحدي الفجر لأولادكم، وخطة حفظ بالتاريخ والآيات، وجدول مراجعة يمرّ على المحفوظ كله، وحاسبة للختم والورد اليومي، وشهادة تقدير باسم معهدك. وكل أداة تعطيك ما تطبعه أو ترسله على واتساب.
             </p>
             <TrustChips />
           </div>
@@ -77,8 +78,9 @@ export default function ToolsHub() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {TOOLS.map((t) => {
             const V = TOOL_VISUALS[t.slug]
+            const wide = t.slug === 'fajr'
             return (
-              <Link key={t.slug} to={t.path} className="group feat-card rounded-[28px] overflow-hidden flex flex-col"
+              <Link key={t.slug} to={t.path} className={`group feat-card rounded-[28px] overflow-hidden flex flex-col ${wide ? 'md:col-span-2' : ''}`}
                 style={{ background: '#FFFFFF', boxShadow: 'var(--shadow-sm), inset 0 0 0 1px var(--line-warm)' }}>
                 <div className="relative px-6 sm:px-10 pt-8 pb-6 overflow-hidden" style={{ background: 'linear-gradient(170deg, #F1ECDF, #F8F5EC)' }}>
                   <div className="absolute inset-0 pattern-khatam-ink" style={{ opacity: 0.035 }} aria-hidden />

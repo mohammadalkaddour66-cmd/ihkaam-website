@@ -10,7 +10,7 @@ import {
 import { certificatesPdf } from '../certificatePdf'
 import { DEFAULT_VARS, newTemplate } from '../../../tools/files/template.js'
 import {
-  studentOpts, usesDefaultBody, tplOf, isBlank, blankStudent, loadSettings, saveSettings, SAMPLE_NAME, SAMPLE_VARS, SINGLE_DEFAULT,
+  studentOpts, usesDefaultBody, tplOf, isBlank, blankStudent, loadSettings, saveSettings, SAMPLE_NAME, SAMPLE_VARS, singleTemplate, PRESETS,
 } from './model.js'
 import StudentsTable from './StudentsTable.jsx'
 import TextPanel from './TextPanel.jsx'
@@ -50,6 +50,7 @@ export default function CertStudio() {
   const [text, setText] = useState({ when: null })
   const [single, setSingle] = useState({ title: '', body: null, intro: null, dua: null }) // نصوص «شهادة واحدة»: null = الجاهز
   const [rects, setRects] = useState({})
+  const [preset, setPreset] = useState('hifz')
   const [dateMode, setDateMode] = useState(saved.dateMode || 'both')
   const [datePos, setDatePos] = useState(saved.datePos || 'bottom')
   const [design, setDesign] = useState(saved.design || 'art-gold')
@@ -76,13 +77,16 @@ export default function CertStudio() {
   const idx = bulk ? Math.min(cur, students.length - 1) : 0
   const s = students[idx]
   const real = list.filter((x) => x.name.trim())
-  const base = { sig1, sig2, sig3, kicker, text, date, dateMode, datePos, place, design, color, spacing, sealSpot, logo }
+  /* لون القالب (كحليّ الفجر) يُستعمل ما دام المدير لم يختر لوناً، ولا يُحفظ لوناً للمعهد */
+  const presetColor = PRESETS[preset].color || ''
+  const base = { sig1, sig2, sig3, kicker, text, date, dateMode, datePos, place, design, color: color || presetColor, spacing, sealSpot, logo }
 
   /* قبل أن يكتب المدير شيئاً تُعرض شهادة مثال، فيرى النتيجة من أول لحظة */
   const sample = isBlank(s)
   const shown = sample ? { ...s, name: SAMPLE_NAME, vars: SAMPLE_VARS } : s
   /* «شهادة واحدة» صيغتها نص حر: الجاهز أو ما كتبه المدير، لكلا الجنسين */
-  const singleTpl = { id: 'single', name: '', title: single.title, m: single.body ?? SINGLE_DEFAULT.m, f: single.body ?? SINGLE_DEFAULT.f, mi: single.intro, fi: single.intro, md: single.dua, fd: single.dua, fOk: true }
+  const ready = PRESETS[preset].ready
+  const singleTpl = singleTemplate(single, ready)
   const tpls = bulk ? templates : [singleTpl]
   const opts = studentOpts(base, shown, tpls)
   const optsKey = JSON.stringify({ ...opts, logo: logo ? logo.src.length : 0 })
@@ -155,6 +159,23 @@ export default function CertStudio() {
     setAudState(hasF && hasM ? 'both' : hasF ? 'f' : 'm')
   }
 
+  /* ── القالب الجاهز: يملأ نصوص الشهادة الواحدة وصيغة الجماعي معاً ── */
+  function applyPreset(id) {
+    if (id === preset) return
+    const p = PRESETS[id]
+    setPreset(id)
+    setSingle(p.single)
+    setTemplates([{ ...newTemplate(p.template.name), ...p.template }])
+    setStudents((ss) => ss.map((x) => ({ ...x, tpl: '' })))
+  }
+  /* ‎?t=fajr (من صفحة «رجال الفجر»): القالب مع التوليد الجماعي. بعد التهيئة، فلا يختلف HTML المولَّد */
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('t') !== 'fajr') return
+    const t = setTimeout(() => { applyPreset('fajr'); changeMode('bulk') }, 0)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   /* ── التحميل ── */
   async function render(o) {
     const cv = document.createElement('canvas')
@@ -210,11 +231,11 @@ export default function CertStudio() {
       ? <TextPanel aud={aud} templates={templates} setTemplates={setTemplates} onAddColumns={() => setStep(0)}
                 varNames={varNames} sentenceFor={sentenceFor} autoLines={autoLines}
         text={text} setText={setText} kicker={kicker} setKicker={setKicker} sigs={sigs} {...dateProps} />
-      : <SinglePanel aud={aud} setAud={setAud} single={single} setSingle={setSingle} name={students[0].name}
+      : <SinglePanel aud={aud} setAud={setAud} single={single} setSingle={setSingle} ready={ready} name={students[0].name}
         setName={(v) => setStudents((ss) => ss.map((x, i) => (i === 0 ? { ...x, name: v } : x)))}
         autoLines={autoLines} kicker={kicker} setKicker={setKicker} text={text} setText={setText} sigs={sigs} {...dateProps} />,
     students: <StudentsTable aud={aud} setAud={setAud} students={students} setStudents={setStudents} cur={idx} setCur={setCur} varNames={varNames} setVarNames={setVarNames} templates={templates} onImported={onImported} />,
-    look: <LookPanel logo={logo} onLogo={onLogo} clearLogo={() => setLogo(null)} logoErr={logoErr} design={design} pickDesign={pickDesign} colorLive={colorLive} setColorLive={setColorLive} colorSet={!!color}
+    look: <LookPanel logo={logo} onLogo={onLogo} clearLogo={() => setLogo(null)} logoErr={logoErr} design={design} pickDesign={pickDesign} colorLive={!color && presetColor ? presetColor : colorLive} setColorLive={setColorLive} colorSet={!!color}
       spacing={spacing} setSpacing={setSpacing} sealSpot={sealSpot} setSealSpot={setSealSpot} datePos={datePos} setDatePos={setDatePos} />,
     export: <ExportPanel count={real.length} blocked={blocked} fallbackNames={fallbackNames} busy={busy} progress={progress} onPdf={onPdf} onCancel={() => { cancelRef.current = true }}
       onPng={onPng} onPrint={onPrint} onShare={onShare} sharable={sharable} msg={msg} currentName={sample ? '' : s.name} />,
@@ -245,6 +266,8 @@ export default function CertStudio() {
     <div className="space-y-4">
       <Segmented value={mode} onChange={changeMode} size="sm"
         options={[{ value: 'single', label: 'شهادة واحدة' }, { value: 'bulk', label: 'توليد جماعي للمعهد' }]} />
+      <Segmented label="قالب جاهز" value={preset} onChange={applyPreset} size="sm"
+        options={Object.entries(PRESETS).map(([value, p]) => ({ value, label: p.label }))} />
 
       {/* شريط الخطوات: يُنتقل بينها بحرية، والحالية مميّزة */}
       <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${stepKeys.length}, minmax(0, 1fr))` }} aria-label="خطوات إعداد الشهادات">

@@ -5,7 +5,9 @@
    متغير له: هو سطر بارز مستقل في الشهادة.
 
    المتغير الفارغ عند طالب لا يترك جملة ناقصة: يسقط ومعه الكلمات الملاصقة له قبله (حتى
-   المتغير السابق أو أقرب فاصلة)، فـ«وبدرجة [الدرجة]» تختفي كلها عند من لا درجة له. وكذلك
+   المتغير السابق أو أقرب فاصلة)، فـ«وبدرجة [الدرجة]» تختفي كلها عند من لا درجة له. ويسقط
+   ما بعده أيضاً حتى أقرب فاصلة، فلا تبقى «يوماً» وحدها من «صلّى [الأيام] يوماً». وإن تلاه
+   متغير آخر في العبارة نفسها بقيت كلماته التي تمهّد له، وسقط تمييز العدد وحده. وكذلك
    متغير لا عمود له في الملف أصلاً.
 
    وللطالبات صيغة يكتبها المدير بنفسه (تُعتمد قبل التوليد). تساعده الأداة بكلمات مقترحة
@@ -116,6 +118,18 @@ export function inspectTemplate(tpl, names = []) {
    تسقط كلها مع [الإنجاز] ولا تبقى معلّقة. */
 const PUNCT = /[،,.؛!؟?\n]/
 
+/* تمييز يتبع متغيراً: «[العدد] يوماً بتقدير [التقدير]». بصيغة normVar */
+const UNITS = new Set(['يوم', 'يوما', 'ايام', 'درجه', 'علامه', 'جزء', 'جزءا', 'اجزاء', 'صفحه', 'صفحات', 'ايه', 'ايات', 'مره', 'مرات', 'حزب', 'حزبا', 'احزاب', '%'])
+
+/* ما يبقى من النص التالي لمتغير فارغ. hasNext: بعده متغير آخر */
+function afterEmpty(text, hasNext) {
+  const at = text.search(PUNCT)
+  if (at >= 0) return text.slice(at)
+  if (!hasNext) return ''
+  const m = /^\s*(\S+)(?=\s+\S)/.exec(text)
+  return m && UNITS.has(normVar(m[1])) ? text.slice(m[0].length) : text
+}
+
 /* ملء الصيغة لطالب. vals: { المفتاح_الموحّد: نص } من valsOf. */
 export function fillTemplate(tpl, vals) {
   const parts = String(tpl || '').split(SPLIT_RE)
@@ -128,6 +142,7 @@ export function fillTemplate(tpl, vals) {
   }
   const out = []
   let prevRemoved = false
+  let headRemoved = false // سقط متغير قبل أن يُكتب شيء: لا يبدأ الباقي بفاصلة ولا بعطف
   for (let i = 0; i < keys.length; i++) {
     let before = texts[i]
     const val = String(vals?.[keys[i]] ?? '').trim()
@@ -141,15 +156,18 @@ export function fillTemplate(tpl, vals) {
       let cut = 0
       for (let j = before.length - 1; j >= 0; j--) if (PUNCT.test(before[j])) { cut = j + 1; break }
       out.push(before.slice(0, cut))
+      texts[i + 1] = afterEmpty(texts[i + 1], i + 1 < keys.length)
       prevRemoved = true
+      if (!out.join('').trim()) headRemoved = true
     }
   }
   out.push(texts[texts.length - 1])
-  return out.join('')
+  const res = out.join('')
     .replace(/[ \t]+/g, ' ')
     .replace(/\s+([،,.؛:!؟?])/g, '$1')
     .replace(/([،,؛:])\s*(?=[.،,؛:!؟?])/g, '')
     .trim()
+  return headRemoved ? res.replace(/^[\s،,.؛:!؟?]+/, '').replace(/^و(?=ب)/, '').replace(/^و\s+/, '') : res
 }
 
 /* خاتمة الجملة: تُزال علامات الختام التي كتبها المدير وتوضع نقطة، أو فاصلة إن كان التاريخ بعدها في المتن */

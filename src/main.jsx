@@ -1,6 +1,8 @@
 import { StrictMode, startTransition } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
+/* قبل التهيئة وقبل أي سكربت قياس: يلتقط رابط «رجال الفجر» الشخصي ويمسحه من العنوان */
+import './tools/fajr/boot.js'
 import App from './App.jsx'
 
 /* الصفحات التسويقية مُصيَّرة مسبقاً (scripts/prerender.mjs): #root فيه HTML
