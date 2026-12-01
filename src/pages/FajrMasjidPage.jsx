@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ClipboardCheck, ChartColumn, Settings2, CheckCircle2, RefreshCw } from 'lucide-react'
 import PageMeta from '../components/layout/PageMeta'
 import Start from '../components/tools/fajr/masjid/Start.jsx'
@@ -11,6 +11,8 @@ import { OfflineNote } from '../components/tools/fajr/masjid/OfflineCard.jsx'
 import { useMasjid, setMasjid } from '../components/tools/fajr/masjid/store.js'
 import { useOffline } from '../components/tools/fajr/masjid/useOffline.js'
 import { useLiveToday, useEnv } from '../components/tools/fajr/store.js'
+import { decodeHash } from '../tools/fajr/masjid/link.js'
+import { fileRole } from '../tools/fajr/masjid/file.js'
 import { createCampaign, addGroup, liveGroups, defaultDate, canRecord, endDate } from '../tools/fajr/masjid/core.js'
 import { applyFajrHead } from '../tools/fajr/install.js'
 import { SITE } from '../config/seo'
@@ -68,6 +70,28 @@ export default function FajrMasjidPage() {
   }
 
   const importFiles = (files, intent) => setIncoming({ files, intent, key: Date.now(), fresh: !campaign })
+
+  /* رابط من واتساب (#g=…): يُفتح كأنه ملف اختاره المستخدم، بعد أن يُحمَّل ما على الجهاز. يُزال من
+     العنوان فلا يُستلم ثانية عند إعادة التحميل. والأداة قد تكون مفتوحة أصلاً (أيقونة مثبَّتة): فيتغيّر
+     الجزء # بلا إعادة تحميل، فيُسمع الحدث أيضاً */
+  const take = useRef(null)
+  useEffect(() => {
+    take.current = () => {
+      const hash = window.location.hash
+      if (!hash.startsWith('#g=')) return
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+      decodeHash(hash)
+        .then((text) => importFiles([{ name: 'رابط من واتساب', text }], fileRole(text) === 'supervisor' ? 'supervisor' : undefined))
+        .catch(() => setNotice('الرابط ناقص أو تالف. اطلب إرساله من جديد.'))
+    }
+  })
+  useEffect(() => {
+    if (!ready) return undefined
+    const run = () => take.current?.()
+    run()
+    window.addEventListener('hashchange', run)
+    return () => window.removeEventListener('hashchange', run)
+  }, [ready])
 
   const alerts = state?.corrupt
     ? 'تعذّرت قراءة ما حُفظ سابقاً على هذا الجهاز، وحُفظت نسخة منه جانباً. استعد آخر نسخة حفظتها.'

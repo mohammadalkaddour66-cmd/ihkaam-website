@@ -4,6 +4,7 @@ import { saveBlob } from '../../canvasKit.js'
 import { encodeFile, fileName } from '../../../../tools/fajr/masjid/file.js'
 import { waLink } from '../../../../tools/fajr/masjid/report.js'
 import { todayStr } from '../../../../tools/quran/dates.js'
+import { encodeHash } from '../../../../tools/fajr/masjid/link.js'
 import { getMasjid, setMasjid } from './store.js'
 
 /** يعيد 'shared' أو 'downloaded' أو 'cancelled' */
@@ -35,8 +36,44 @@ export async function sendCampaign(campaign, groupId) {
   return result
 }
 
+/* فوق هذا الطول يعود الإرسال ملفاً: رسالة واتساب تسع نحو 65 ألف حرف، ونترك هامشاً */
+const LINK_MAX = 40_000
+
+/* الملف نفسه (لمشرف أو للمدير) برابط يضغطه المستلم في واتساب فتفتح الأداة وتستلمه، بلا ملف ولا
+   «تنزيلات» ولا منتقي ملفات: ملف .txt الصغير يُحفظ في مجلد واتساب الخاص ولا يجده المستلم.
+   يعيد 'shared' أو 'opened' أو 'cancelled' (أو نتيجة الملف إن طال الرابط) */
+async function sendLink(campaign, groupId, intro) {
+  const started = Date.now()
+  const { role } = getMasjid()
+  const url = `${window.location.origin}/fajr/masjid${await encodeHash(encodeFile(campaign, { groupId, role }))}`
+  if (url.length > LINK_MAX) return sendCampaign(campaign, groupId)
+  const message = `${intro}\n\n${url}`
+  let result = 'opened'
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: message })
+      result = 'shared'
+    } catch (e) {
+      if (e?.name === 'AbortError') return 'cancelled'
+    }
+  }
+  const live = campaign.groups.filter((g) => !g.del)
+  if (!groupId || live.every((g) => g.id === groupId)) setMasjid((s) => ({ ...s, backupAt: started }))
+  if (result === 'opened') window.location.href = waLink(message)
+  return result
+}
+
+/** المدير ← مشرف: مجموعته */
+export const sendGroupLink = (campaign, groupId) => sendLink(campaign, groupId,
+  'مجموعتك في «رجال الفجر»:\nاضغط الرابط، فتفتح الأداة وتعرض مجموعتك، ثم اضغط «استلمها على هذا الجهاز».')
+
+/** المشرف ← المدير: تسجيله. يضغطه المدير على جواله فيُدمج */
+export const sendReportLink = (campaign) => sendLink(campaign, undefined,
+  'تفقّد مجموعتي في «رجال الفجر»:\nاضغط الرابط على جوالك، فتفتح الأداة، ثم اضغط «طبّق».')
+
 export const SENT_TEXT = {
-  shared: 'أُرسل الملف.',
+  opened: '',
+  shared: 'أُرسل.',
   downloaded: 'هذا المتصفح لا يرسل الملف مباشرة، فنزل في «التنزيلات». أرفقه من هناك في واتساب.',
   cancelled: '',
 }

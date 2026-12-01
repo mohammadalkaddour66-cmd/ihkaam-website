@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import ImportButton from './ImportButton.jsx'
+import PasteLink from './PasteLink.jsx'
 import { gold } from '../ui.js'
 import { liveGroups, standing } from '../../../../tools/fajr/masjid/core.js'
 import { STATUS_LABEL } from '../../../../tools/fajr/masjid/report.js'
@@ -15,7 +16,8 @@ export default function Results({ campaign, onFiles }) {
     <>
       <div>
         <ImportButton onFiles={onFiles} multiple label="استلم ملفات المشرفين" style={gold} />
-        <p className="fajr-hint text-center">كل ملف يحمل الأيام السابقة كلها؛ يمكنك تجميع الملفات أسبوعياً أو في نهاية الحملة، وتحديد عدة ملفات معاً.</p>
+        <PasteLink collapsed label="أو الصق رسائل المشرفين" action="استلم من الرسائل" onTexts={(texts) => onFiles(texts.map((text, i) => ({ name: `رابط ${i + 1}`, text })))} />
+        <p className="fajr-hint text-center">يصلك من كل مشرف رابط، تضغطه في واتساب فتفتح الأداة. وكل رسالة تحمل الأيام السابقة كلها، فيكفي جمعها أسبوعياً أو في نهاية الحملة.</p>
       </div>
 
       {!groups.length && (

@@ -6,7 +6,7 @@ import { liveKids, liveGroups, findGroup, addGroup, editGroup, removeGroup, addK
 import { parseNames } from '../../../../tools/fajr/masjid/names.js'
 import { openLayer } from '../backLayer.js'
 import { changeCampaign, getMasjid } from './store.js'
-import { sendCampaign, SENT_TEXT } from './share.js'
+import { sendCampaign, sendGroupLink, SENT_TEXT } from './share.js'
 
 const drafts = new Map() // ما لُصق ولم يُضَف: يبقى لو أُغلقت النافذة خطأً
 
@@ -151,10 +151,11 @@ export default function GroupSheet({ role, campaign, group, today, onClose, onMo
 
       {role === 'manager' && !group.pool && kids.length > 0 && (
         <div className="mb-3">
-          <button type="button" onClick={async () => setMessage(SENT_TEXT[await sendCampaign(campaign, group.id)])} className={`${btn} w-full`} style={gold}>
+          <button type="button" onClick={async () => setMessage(SENT_TEXT[await sendGroupLink(campaign, group.id)])} className={`${btn} w-full`} style={gold}>
             <Send size={18} /> أرسل المجموعة لمشرفها
           </button>
-          <p className="fajr-hint text-center">اختر واتساب ثم المشرف، فيصله ملف المجموعة.</p>
+          <p className="fajr-hint text-center">اختر واتساب ثم المشرف، فيصله رابط يضغطه فتفتح مجموعته.</p>
+          <button type="button" onClick={async () => setMessage(SENT_TEXT[await sendCampaign(campaign, group.id)])} className="fm-link w-full justify-center">أو أرسلها ملفاً</button>
         </div>
       )}
 

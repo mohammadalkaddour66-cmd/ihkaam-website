@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "build:spa": "vite build",
     "check:scheduled": "node scripts/check-scheduled.mjs",
-    "test": "node --test src/tools/quran/quran.test.mjs src/tools/files/files.test.mjs src/tools/fajr/fajr.test.mjs src/tools/fajr/masjid/masjid.test.mjs src/tools/fajr/masjid/fixes.test.mjs"
+    "test": "node --test src/tools/quran/quran.test.mjs src/tools/files/files.test.mjs src/tools/fajr/fajr.test.mjs src/tools/fajr/masjid/masjid.test.mjs src/tools/fajr/masjid/fixes.test.mjs src/tools/fajr/masjid/link.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",

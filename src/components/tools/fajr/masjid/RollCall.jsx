@@ -10,7 +10,7 @@ import { searchKids } from '../../../../tools/fajr/masjid/names.js'
 import { dayReport, waLink } from '../../../../tools/fajr/masjid/report.js'
 import { weekday, formatNumeric, WEEKDAYS_AR } from '../../../../tools/quran/dates.js'
 import { changeCampaign, setMasjid, unsavedDates } from './store.js'
-import { sendCampaign, shareLongReport, SENT_TEXT } from './share.js'
+import { sendCampaign, sendReportLink, shareLongReport, SENT_TEXT } from './share.js'
 
 const SETTLE = 900 // بعد هذا السكون ينتقل من سُجّلوا إلى «حضروا»، فلا تتحرك القائمة تحت الإصبع
 const UNDO = 5000
@@ -101,7 +101,8 @@ export default function RollCall({ solo, campaign, today, date, ended, chosen, o
     }
   }
 
-  const send = async () => setSent(SENT_TEXT[await sendCampaign(campaign)])
+  /* من يتفقّد وحده يحفظ نسخة لنفسه (ملف). والمشرف يرسل للمدير رابطاً يضغطه فيُدمج تفقّده */
+  const send = async () => setSent(SENT_TEXT[await (solo ? sendCampaign(campaign) : sendReportLink(campaign))])
 
   function undo() {
     const { kid, on } = last
@@ -174,7 +175,7 @@ export default function RollCall({ solo, campaign, today, date, ended, chosen, o
           {missed.length > 0 && kids.length > 0 && <p className="fajr-hint">أيام لم تُسجَّل في «{group.name}»: {missed.length}</p>}
           {solo
             ? <button type="button" onClick={() => onManage()} className={`${btn} w-full`} style={gold}>الشهادات في «الإعداد»</button>
-            : <button type="button" onClick={send} className={`${btn} w-full`} style={gold}><Send size={17} className="shrink-0" /> أرسل ملف الحضور للمدير</button>}
+            : <button type="button" onClick={send} className={`${btn} w-full`} style={gold}><Send size={17} className="shrink-0" /> أرسل الحضور للمدير</button>}
           <button type="button" onClick={() => setDaysOpen(true)} className={`${btn} w-full`} style={soft}>عدّل يوماً</button>
         </div>
       ) : !open ? (

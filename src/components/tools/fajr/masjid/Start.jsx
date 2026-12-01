@@ -4,6 +4,7 @@ import { SkyLayers, Mosque } from '../Scene.jsx'
 import CampaignForm from './CampaignForm.jsx'
 import ImportButton from './ImportButton.jsx'
 import { InstallCard } from './InstallCard.jsx'
+import PasteLink from './PasteLink.jsx'
 import { openLayer } from '../backLayer.js'
 import { gold } from '../ui.js'
 import { TOOL_CREDIT_LEAD, TOOL_CREDIT_LINK, TOOL_CREDIT_URL } from '../../../../config/tools'
@@ -82,11 +83,13 @@ export default function Start({ ready, today, onCreate, onFiles }) {
           <section className="fajr-panel fajr-start-form space-y-3.5" aria-labelledby="fm-step">
             {head('استلم مجموعتك')}
             <ol className="fm-steps">
-              <li>افتح رسالة المدير في واتساب واحفظ الملف على جوالك. على آيفون: اضغط الملف، ثم زر المشاركة، ثم «حفظ في الملفات».</li>
-              <li>ارجع إلى هنا، واضغط الزر واختر الملف.</li>
+              <li>افتح رسالة المدير في واتساب واضغط الرابط الذي فيها. تفتح الأداة وتعرض مجموعتك.</li>
+              <li>اضغط «استلمها على هذا الجهاز».</li>
             </ol>
             {/* دورٌ اختير: لا يُقبل هنا إلا ملف مجموعة (أو نسخة مشرف) */}
-            <ImportButton onFiles={(files) => onFiles(files, 'supervisor')} label="اختر ملف مجموعتي" style={gold} />
+            {/* من أيقونة مثبَّتة لا يفتحها الرابط (آيفون): يلصق الرسالة هنا. وإن أرسل المدير ملفاً: الزر */}
+            <PasteLink onTexts={(texts) => onFiles(texts.map((text) => ({ name: 'رابط المجموعة', text })), 'supervisor')} />
+            <ImportButton onFiles={(files) => onFiles(files, 'supervisor')} label="أرسل لي المدير ملفاً" style={gold} />
             <p className="fajr-hint text-center">لم يصلك ملف؟ اطلبه من مدير الحملة. ولا مدير لك؟ غيّر الدور واختر «أتفقّد وحدي».</p>
           </section>
         )}

@@ -5,6 +5,7 @@ import CampaignForm from './CampaignForm.jsx'
 import Certificates from './Certificates.jsx'
 import GroupSheet from './GroupSheet.jsx'
 import ImportButton from './ImportButton.jsx'
+import PasteLink from './PasteLink.jsx'
 import ExcelImport from './ExcelImport.jsx'
 import SettingRow from './SettingRow.jsx'
 import DeviceRows from './OfflineCard.jsx'
@@ -82,6 +83,7 @@ export default function Manage({ role, campaign, today, backupAt, offline, openG
               <span className="fm-set-ico"><Download size={19} aria-hidden /></span>
               <span className="min-w-0 flex-1"><b>استلام ملف من المدير</b><small>أسماء جديدة أو مجموعة أخرى</small></span>
             </ImportButton>
+            <PasteLink collapsed onTexts={(texts) => onFiles(texts.map((text) => ({ name: 'رابط المدير', text })))} />
           </li>
         )}
         {!supervisor && <SettingRow icon={Award} title="الشهادات" value={`الأبطال: ${heroes(campaign).length}`} onClick={() => open('certs')} />}
