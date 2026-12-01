@@ -2,6 +2,9 @@ import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { chip } from './ui.js'
+import { openLayer } from './backLayer.js'
+
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), textarea, summary, [tabindex]:not([tabindex="-1"])'
 
 /* لوح يصعد من أسفل الشاشة على الهاتف ويتوسطها على الحاسوب. يُستعمل بدل window.confirm
    لأن متصفحات التطبيقات الداخلية قد تحجبها. لا يُرسم إلا في المتصفح. */
@@ -15,9 +18,22 @@ export default function Sheet({ title, onClose, children }) {
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     ref.current?.focus()
-    const key = (e) => { if (e.key === 'Escape') close.current() }
+    /* «رجوع» في الهاتف وEsc يغلقان النافذة، وTab يبقى داخلها */
+    const closeLayer = openLayer(() => close.current())
+    const key = (e) => {
+      if (e.key === 'Escape') return close.current()
+      if (e.key !== 'Tab' || !ref.current) return
+      const items = [...ref.current.querySelectorAll(FOCUSABLE)].filter((el) => el.getClientRects().length)
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      const at = document.activeElement
+      if (e.shiftKey && (at === first || at === ref.current)) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus() }
+    }
     window.addEventListener('keydown', key)
     return () => {
+      closeLayer()
       document.body.style.overflow = overflow
       window.removeEventListener('keydown', key)
       before?.focus?.({ preventScroll: true })
@@ -31,7 +47,7 @@ export default function Sheet({ title, onClose, children }) {
         className="fajr-sheet relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[26px] sm:rounded-[26px] p-5 pb-7 outline-none">
         <div className="flex items-start justify-between gap-3 mb-3">
           <h2 id={id} className="font-black text-[20px] leading-[1.5] text-[#FBF3E0] pt-1">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="إغلاق" className="w-11 h-11 shrink-0 rounded-full grid place-items-center cursor-pointer" style={chip}>
+          <button type="button" onClick={onClose} aria-label="إغلاق" className="fajr-close" style={chip}>
             <X size={19} />
           </button>
         </div>

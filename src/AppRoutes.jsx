@@ -30,6 +30,7 @@ const ReviewPlanTool          = lazy(() => import('./pages/tools/ReviewPlanTool'
 const KhatmTool               = lazy(() => import('./pages/tools/KhatmTool'))
 const CertificateTool         = lazy(() => import('./pages/tools/CertificateTool'))
 const FajrPage                = lazy(() => import('./pages/FajrPage'))
+const FajrMasjidPage          = lazy(() => import('./pages/FajrMasjidPage'))
 /* معاينة الهوية — للتطوير فقط. import.meta.env.DEV ثابتٌ وقت البناء، فيُحذف
    الاستيراد والمسار معاً من حزمة الإنتاج ولا تُنشأ لها حزمةٌ أصلاً.
    (تقرير التحليل ISS-38: المسار كان مكشوفاً في الإنتاج). */
@@ -92,6 +93,7 @@ export default function AppRoutes() {
 
             {/* ── «رجال الفجر»: صفحة طفل قائمة بذاتها، بلا ترويسة ولا زر واتساب ── */}
             <Route path="/fajr" element={<FajrPage />} />
+            <Route path="/fajr/masjid" element={<FajrMasjidPage />} />
 
             {/* ── Checkout — isolated, no Layout wrapper (focused flow) ── */}
             <Route path="/checkout" element={<CheckoutPage />} />

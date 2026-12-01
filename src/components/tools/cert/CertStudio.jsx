@@ -10,8 +10,9 @@ import {
 import { certificatesPdf } from '../certificatePdf'
 import { DEFAULT_VARS, newTemplate } from '../../../tools/files/template.js'
 import {
-  studentOpts, usesDefaultBody, tplOf, isBlank, blankStudent, loadSettings, saveSettings, SAMPLE_NAME, SAMPLE_VARS, singleTemplate, PRESETS,
+  studentOpts, usesDefaultBody, tplOf, isBlank, blankStudent, newStudentId, loadSettings, saveSettings, SAMPLE_NAME, SAMPLE_VARS, singleTemplate, PRESETS,
 } from './model.js'
+import { CERT_KEY, CERT_VARS, readCertImport } from '../../../tools/fajr/masjid/certs.js'
 import StudentsTable from './StudentsTable.jsx'
 import TextPanel from './TextPanel.jsx'
 import SinglePanel from './SinglePanel.jsx'
@@ -168,10 +169,27 @@ export default function CertStudio() {
     setTemplates([{ ...newTemplate(p.template.name), ...p.template }])
     setStudents((ss) => ss.map((x) => ({ ...x, tpl: '' })))
   }
+  /* أبطال «رجال الفجر للمساجد»: أسماؤهم وأيامهم من ذاكرة التبويبة (tools/fajr/masjid/certs.js) */
+  function takeHeroes() {
+    let raw = null
+    try { raw = sessionStorage.getItem(CERT_KEY) } catch { /* تخزين ممنوع */ }
+    const data = readCertImport(raw)
+    if (!data) return
+    const p = PRESETS.fajr
+    setTemplates([{ ...newTemplate(p.template.name), ...p.template, m: data.m, f: data.f }])
+    setStudents(data.students.map((x) => ({ ...x, id: newStudentId(), gender: 'm', tpl: '' })))
+    setVarNames(CERT_VARS)
+    setAudState('m')
+    setCur(0)
+  }
   /* ‎?t=fajr (من صفحة «رجال الفجر»): القالب مع التوليد الجماعي. بعد التهيئة، فلا يختلف HTML المولَّد */
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('t') !== 'fajr') return
-    const t = setTimeout(() => { applyPreset('fajr'); changeMode('bulk') }, 0)
+    const query = new URLSearchParams(window.location.search)
+    if (query.get('t') !== 'fajr') return
+    const t = setTimeout(() => {
+      applyPreset('fajr'); changeMode('bulk')
+      if (query.get('from') === 'masjid') takeHeroes()
+    }, 0)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

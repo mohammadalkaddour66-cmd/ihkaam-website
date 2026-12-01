@@ -7,7 +7,13 @@
    start_url وأسقط ما بعد #، وهو ما يحمل تقدّم الأطفال إلى الأيقونة (التطبيق
    المثبَّت على آيفون له تخزين منفصل عن المتصفح).
    ══════════════════════════════════════════════════════════════════ */
-const onFajr = () => /^\/fajr\/?$/.test(window.location.pathname)
+/* صفحة الأهل وصفحة المساجد: لكلٍّ اسمها وملف manifest لها. وصفحة المساجد لا تحمل بيانات في
+   العنوان، فيُعلن ملفها على آيفون أيضاً */
+const HEADS = {
+  family: { name: 'رجال الفجر', manifest: '/fajr.webmanifest', onIOS: false },
+  masjid: { name: 'فجر المسجد', manifest: '/fajr-masjid.webmanifest', onIOS: true },
+}
+const variantOf = (path) => (/^\/fajr\/?$/.test(path) ? 'family' : /^\/fajr\/masjid\/?$/.test(path) ? 'masjid' : null)
 
 export function isIOS(ua, touchPoints = 0) {
   return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1)
@@ -20,12 +26,18 @@ export function isIOSSafari(ua, touchPoints = 0) {
 
 /* ── وسوم الرأس: تُضاف عند دخول الصفحة وتُعاد كما كانت عند الخروج ── */
 let undo = null
+let current = null // آخر صفحة طُبّقت وسومها
 
-export function applyFajrHead() {
+export function applyFajrHead(variant = 'family') {
   if (typeof document === 'undefined') return () => {}
-  if (undo) return undo
+  if (undo && current === variant) return undo
+  undo?.()
+  /* طلب تثبيت التُقط لصفحة أخرى يثبّت تطبيقها هي، فيُسقط */
+  if (current && current !== variant) update({ prompt: null, installed: false })
+  current = variant
+  const head = HEADS[variant]
   const restore = []
-  const set = (selector, tag, attrs) => {
+  const put = (selector, tag, attrs) => {
     let el = document.head.querySelector(selector)
     if (el) {
       const before = Object.keys(attrs).map((k) => [k, el.getAttribute(k)])
@@ -37,16 +49,16 @@ export function applyFajrHead() {
     }
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
   }
-  const meta = (name, content) => set(`meta[name="${name}"]`, 'meta', { name, content })
+  const meta = (name, content) => put(`meta[name="${name}"]`, 'meta', { name, content })
 
-  set('link[rel="apple-touch-icon"]', 'link', { rel: 'apple-touch-icon', href: '/tools/fajr/apple-touch-icon.png' })
-  meta('apple-mobile-web-app-title', 'رجال الفجر')
-  meta('application-name', 'رجال الفجر')
+  put('link[rel="apple-touch-icon"]', 'link', { rel: 'apple-touch-icon', href: '/tools/fajr/apple-touch-icon.png' })
+  meta('apple-mobile-web-app-title', head.name)
+  meta('application-name', head.name)
   meta('apple-mobile-web-app-capable', 'yes')
   meta('mobile-web-app-capable', 'yes')
   meta('apple-mobile-web-app-status-bar-style', 'black')
   meta('theme-color', '#050811')
-  if (!isIOS(navigator.userAgent, navigator.maxTouchPoints)) set('link[rel="manifest"]', 'link', { rel: 'manifest', href: '/fajr.webmanifest' })
+  if (head.onIOS || !isIOS(navigator.userAgent, navigator.maxTouchPoints)) put('link[rel="manifest"]', 'link', { rel: 'manifest', href: head.manifest })
 
   undo = () => { restore.forEach((fn) => fn()); undo = null }
   return undo
@@ -55,7 +67,7 @@ export function applyFajrHead() {
 /* ── طلب التثبيت (أندرويد وChrome) ── */
 let state = { prompt: null, installed: false }
 const listeners = new Set()
-const set = (next) => { state = next; listeners.forEach((fn) => fn()) }
+const update = (next) => { state = next; listeners.forEach((fn) => fn()) }
 
 export const installStore = {
   subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn) },
@@ -64,10 +76,10 @@ export const installStore = {
   async install() {
     const e = state.prompt
     if (!e) return null
-    set({ ...state, prompt: null })
+    update({ ...state, prompt: null })
     await e.prompt()
     const { outcome } = await e.userChoice
-    if (outcome === 'accepted') set({ prompt: null, installed: true })
+    if (outcome === 'accepted') update({ prompt: null, installed: true })
     return outcome
   },
 }
@@ -75,10 +87,11 @@ export const installStore = {
 export function captureInstall() {
   if (typeof window === 'undefined') return
   window.addEventListener('beforeinstallprompt', (e) => {
-    if (!onFajr()) return // بقية الموقع على سلوك المتصفح
+    if (!variantOf(window.location.pathname)) return // بقية الموقع على سلوك المتصفح
     e.preventDefault()
-    set({ prompt: e, installed: false })
+    update({ prompt: e, installed: false })
   })
-  window.addEventListener('appinstalled', () => set({ prompt: null, installed: true }))
-  if (onFajr()) applyFajrHead()
+  window.addEventListener('appinstalled', () => update({ prompt: null, installed: true }))
+  const variant = variantOf(window.location.pathname)
+  if (variant) applyFajrHead(variant)
 }

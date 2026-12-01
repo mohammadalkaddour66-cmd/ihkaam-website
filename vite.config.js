@@ -63,6 +63,8 @@ export default defineConfig({
   build: {
     // الحزم مفصولة وأكبرها دون 300KB خام، فتحذير الـ500KB لم يعد يعني شيئاً
     chunkSizeWarningLimit: 600,
+    // خريطة الحزم يقرؤها scripts/make-fajr-sw.mjs ليعرف ملفات /fajr/masjid، ثم يحذفها
+    manifest: true,
     rolldownOptions: {
       output: { codeSplitting: { groups: VENDOR_GROUPS } },
     },

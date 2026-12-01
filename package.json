@@ -8,12 +8,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/make-fajr-sw.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "build:spa": "vite build",
     "check:scheduled": "node scripts/check-scheduled.mjs",
-    "test": "node --test src/tools/quran/quran.test.mjs src/tools/files/files.test.mjs src/tools/fajr/fajr.test.mjs"
+    "test": "node --test src/tools/quran/quran.test.mjs src/tools/files/files.test.mjs src/tools/fajr/fajr.test.mjs src/tools/fajr/masjid/masjid.test.mjs src/tools/fajr/masjid/fixes.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",

@@ -247,6 +247,12 @@ function pageGraph(path, meta) {
     crumbs([HOME, [TOOLS_HUB.name, path]]),
   ]
 
+  /* أداة المساجد صفحة تابعة لـ«رجال الفجر»، لا أداة مستقلة في /tools */
+  if (path === '/fajr/masjid') return [
+    webPage('WebPage', path, meta, { publisher: ORG_REF }),
+    crumbs([HOME, [TOOLS_HUB.name, TOOLS_HUB.path], ['رجال الفجر', '/fajr'], ['للمساجد', path]]),
+  ]
+
   const t = TOOLS.find(x => x.path === path)
   if (t) {
     return [
@@ -387,6 +393,7 @@ export function getRoutes() {
 
   routes.push({ path: TOOLS_HUB.path, priority: 0.8 })
   for (const t of TOOLS) routes.push({ path: t.path, priority: 0.8 })
+  routes.push({ path: '/fajr/masjid', priority: 0.6 })
 
   routes.push({ path: '/help', priority: 0.6 })
   for (const c of CATEGORIES) {
