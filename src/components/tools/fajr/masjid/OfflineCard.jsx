@@ -3,8 +3,7 @@ import { CloudOff, Loader, SquarePlus } from 'lucide-react'
 import Sheet from '../Sheet.jsx'
 import SettingRow from './SettingRow.jsx'
 import { btn, gold } from '../ui.js'
-import { useInstall } from '../useInstall.js'
-import { installStore } from '../../../../tools/fajr/install.js'
+import { useInstallAction } from './useInstallAction.jsx'
 
 const TEXT = {
   preparing: [Loader, 'تُجهَّز للعمل بلا نت…', 'أبقِ الصفحة مفتوحة ومتصلة لحظات.'],
@@ -38,25 +37,15 @@ export function OfflineNote({ status, onClick }) {
 /* سطرا الجهاز في قائمة «الإعداد»: التثبيت حيث يمكن، والعمل بلا نت إن لم تجهز (ومتى جهزت تكفي
    علامتها في أعلى الصفحة). التفصيل في نافذة، لا في القائمة */
 export default function DeviceRows({ offline }) {
-  const how = useInstall()
+  const { how, press, sheet: installSheet } = useInstallAction()
   const trouble = useTrouble(offline.status)
-  const [sheet, setSheet] = useState('') // '' | 'ios' | 'offline'
+  const [sheet, setSheet] = useState('') // '' | 'offline'
   const [Icon, title, text] = TEXT[offline.status] || []
   return (
     <>
-      {how && <SettingRow icon={SquarePlus} title="ثبّت الأداة" value="أيقونة على الشاشة الرئيسية" act={how === 'prompt'} onClick={() => (how === 'prompt' ? installStore.install().catch(() => {}) : setSheet('ios'))} />}
+      {how && <SettingRow icon={SquarePlus} title="ثبّت الأداة" value="أيقونة على الشاشة الرئيسية" act={how === 'prompt'} onClick={press} />}
+      {installSheet}
       {trouble && <SettingRow icon={Icon} title={title} value="اضغط لتعرف الحل" warn onClick={() => setSheet('offline')} />}
-      {sheet === 'ios' && (
-        <Sheet title="التثبيت على آيفون" onClose={() => setSheet('')}>
-          <ol className="fm-steps">
-            <li>اضغط زر المشاركة أسفل Safari (أو داخل زر ⋯).</li>
-            <li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
-            <li>افتح الأيقونة وأنت متصل، وانتظر «تعمل بلا نت» أعلى «الإعداد».</li>
-          </ol>
-          <p className="fm-warn mt-3">بيانات الأيقونة على آيفون منفصلة عن Safari. إن سجّلت شيئاً هنا فاحفظ نسخة احتياطية، ثم استلمها من داخل الأيقونة.</p>
-          <button type="button" onClick={() => setSheet('')} className={`${btn} w-full mt-4`} style={gold}>فهمت</button>
-        </Sheet>
-      )}
       {sheet === 'offline' && trouble && (
         <Sheet title={title} onClose={() => setSheet('')}>
           <p className="fajr-sheet-text">{text}</p>

@@ -2,7 +2,9 @@ import { useId } from 'react'
 import { Download } from 'lucide-react'
 import { btn, soft } from '../ui.js'
 
-/* يختار ملف النقل (أو عدة ملفات مع multiple) ويسلّم [{ name, text }]. القيمة تُفرَّغ فيُختار
+/* بلا accept عمداً: ملف مستلَم من واتساب قد يُحفظ بنوع غير text/plain فيُخفيه منتقي أندرويد
+   ولو كان في «التنزيلات». والتحقق يتم بعد القراءة (decodeFile) برسالة واضحة.
+   يختار ملف النقل (أو عدة ملفات مع multiple) ويسلّم [{ name, text }]. القيمة تُفرَّغ فيُختار
    الملف نفسه ثانية. children يحلّ محلّ شكل الزر (سطر «الإعداد») */
 export default function ImportButton({ onFiles, multiple = false, label = 'استلم الملف', className = `${btn} w-full`, style = soft, children }) {
   const id = useId()
@@ -18,7 +20,7 @@ export default function ImportButton({ onFiles, multiple = false, label = 'اس�
   }
   return (
     <>
-      <input id={id} type="file" multiple={multiple} accept=".txt,text/plain,application/octet-stream" onChange={pick} className="sr-only fm-file" />
+      <input id={id} type="file" multiple={multiple} onChange={pick} className="sr-only fm-file" />
       <label htmlFor={id} className={`${className} fm-file-label`} style={children ? undefined : style}>{children || <><Download size={18} /> {label}</>}</label>
     </>
   )

@@ -6,6 +6,7 @@ import RollCall from '../components/tools/fajr/masjid/RollCall.jsx'
 import Results from '../components/tools/fajr/masjid/Results.jsx'
 import Manage from '../components/tools/fajr/masjid/Manage.jsx'
 import ImportSheet from '../components/tools/fajr/masjid/ImportSheet.jsx'
+import { InstallBar } from '../components/tools/fajr/masjid/InstallCard.jsx'
 import { OfflineNote } from '../components/tools/fajr/masjid/OfflineCard.jsx'
 import { useMasjid, setMasjid } from '../components/tools/fajr/masjid/store.js'
 import { useOffline } from '../components/tools/fajr/masjid/useOffline.js'
@@ -90,6 +91,7 @@ export default function FajrMasjidPage() {
 
       {campaign ? (
         <>
+          <InstallBar />
           {/* التفقّد بلا ترويسة، لتبدأ الأسماء أعلى ما يمكن. واسم المسجد والدور وعلامة «تعمل بلا نت»
               في أعلى بقية التبويبات، ولا يظهر هنا إلا تنبيه إن لم تجهز للعمل بلا نت */}
           {current === 'roll' ? (

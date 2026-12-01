@@ -3,6 +3,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Home, ClipboardCheck, Users, Us
 import { SkyLayers, Mosque } from '../Scene.jsx'
 import CampaignForm from './CampaignForm.jsx'
 import ImportButton from './ImportButton.jsx'
+import { InstallCard } from './InstallCard.jsx'
 import { openLayer } from '../backLayer.js'
 import { gold } from '../ui.js'
 import { TOOL_CREDIT_LEAD, TOOL_CREDIT_LINK, TOOL_CREDIT_URL } from '../../../../config/tools'
@@ -53,6 +54,7 @@ export default function Start({ ready, today, onCreate, onFiles }) {
       </header>
 
       <main className="fm-main">
+        <InstallCard />
         {step === '' && (
           <section className="fajr-panel fajr-start-form space-y-2.5" aria-labelledby="fm-who">
             <h2 id="fm-who" className="font-black text-[21px] text-[#FBF3E0]">من أنت؟</h2>
