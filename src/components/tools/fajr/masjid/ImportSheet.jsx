@@ -13,7 +13,8 @@ const describe = (v) => (v.s === 'off' ? 'لم يُعقد' : v.s === 'on' ? `ح�
 const NOT_GROUP = 'هذا ليس ملف مجموعة، بل نسخة احتياطية كاملة. اطلب من مدير الحملة: «الإعداد» ← «المجموعات» ← اسم مجموعتك ← «أرسل المجموعة لمشرفها».'
 
 /* groupOnly: جهاز مشرف، فلا يُقبل إلا ملف مجموعة أو نسخة مشرف */
-function read({ name, text }, groupOnly) {
+function read({ name, text, error }, groupOnly) {
+  if (error) return { name, error } // رابط ملصوق تعذّر فكّه
   try {
     const incoming = decodeFile(text)
     if (groupOnly && fileRole(text) !== 'supervisor') return { name, error: NOT_GROUP, wrong: true }
@@ -64,10 +65,18 @@ export default function ImportSheet({ files, campaign, role, intent, onClose, on
     onDone(`استُلمت حملة «${incoming.name}».`)
   }
 
+  const unread = bad.length > 0 && (
+    <div role="alert" className="fm-warn mt-3">
+      <p>لم تُقرأ هذه الملفات، ولا يمنع ذلك تطبيق السليم:</p>
+      <ul>{bad.map((r, i) => <li key={i} className="break-words"><b>{r.name}</b>: {r.error}</li>)}</ul>
+    </div>
+  )
+
   if (!campaign || (!batch && choice === 'replace')) {
     return (
       <Sheet title={campaign ? 'استبدال حملتي بهذا الملف؟' : `حملة «${incoming.name}»`} onClose={onClose}>
         {list}
+        {unread}
         {!campaign && fileRole(text) === 'manager' && (
           <p className="fm-warn mt-3">هذه نسخة المدير الاحتياطية، وتُفتح بدور «مدير الحملة» بلا شاشة تفقّد. إن كنت مشرفاً فلا تستلمها، واطلب ملف مجموعتك.</p>
         )}
@@ -121,12 +130,7 @@ export default function ImportSheet({ files, campaign, role, intent, onClose, on
   /* ما لا بدّ أن يراه المستخدم أياً كانت النتيجة */
   const problems = (
     <>
-      {bad.length > 0 && (
-        <div role="alert" className="fm-warn mt-3">
-          <p>لم تُقرأ هذه الملفات، ولا يمنع ذلك تطبيق السليم:</p>
-          <ul>{bad.map((r, i) => <li key={i} className="break-words"><b>{r.name}</b>: {r.error}</li>)}</ul>
-        </div>
-      )}
+      {unread}
       {foreign.length > 0 && (
         <div className="mt-3">
           <p className="fajr-label">من حملة أخرى:</p>

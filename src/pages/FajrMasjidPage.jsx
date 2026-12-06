@@ -11,7 +11,7 @@ import { OfflineNote } from '../components/tools/fajr/masjid/OfflineCard.jsx'
 import { useMasjid, setMasjid } from '../components/tools/fajr/masjid/store.js'
 import { useOffline } from '../components/tools/fajr/masjid/useOffline.js'
 import { useLiveToday, useEnv } from '../components/tools/fajr/store.js'
-import { decodeHash } from '../tools/fajr/masjid/link.js'
+import { readLinks, brokenLink } from '../tools/fajr/masjid/link.js'
 import { fileRole } from '../tools/fajr/masjid/file.js'
 import { createCampaign, addGroup, liveGroups, defaultDate, canRecord, endDate } from '../tools/fajr/masjid/core.js'
 import { applyFajrHead } from '../tools/fajr/install.js'
@@ -80,9 +80,10 @@ export default function FajrMasjidPage() {
       const hash = window.location.hash
       if (!hash.startsWith('#g=')) return
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
-      decodeHash(hash)
-        .then((text) => importFiles([{ name: 'رابط من واتساب', text }], fileRole(text) === 'supervisor' ? 'supervisor' : undefined))
-        .catch(() => setNotice('الرابط ناقص أو تالف. اطلب إرساله من جديد.'))
+      readLinks(hash).then(([link = { error: brokenLink(hash.length - 4) }]) => {
+        const { text, error } = link
+        importFiles([{ name: 'رابط من واتساب', text, error }], text && fileRole(text) === 'supervisor' ? 'supervisor' : undefined)
+      })
     }
   })
   useEffect(() => {

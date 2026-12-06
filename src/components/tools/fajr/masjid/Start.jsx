@@ -88,7 +88,7 @@ export default function Start({ ready, today, onCreate, onFiles }) {
             </ol>
             {/* دورٌ اختير: لا يُقبل هنا إلا ملف مجموعة (أو نسخة مشرف) */}
             {/* من أيقونة مثبَّتة لا يفتحها الرابط (آيفون): يلصق الرسالة هنا. وإن أرسل المدير ملفاً: الزر */}
-            <PasteLink onTexts={(texts) => onFiles(texts.map((text) => ({ name: 'رابط المجموعة', text })), 'supervisor')} />
+            <PasteLink onFiles={(files) => onFiles(files, 'supervisor')} />
             <ImportButton onFiles={(files) => onFiles(files, 'supervisor')} label="أرسل لي المدير ملفاً" style={gold} />
             <p className="fajr-hint text-center">لم يصلك ملف؟ اطلبه من مدير الحملة. ولا مدير لك؟ غيّر الدور واختر «أتفقّد وحدي».</p>
           </section>

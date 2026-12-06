@@ -16,7 +16,7 @@ export default function Results({ campaign, onFiles }) {
     <>
       <div>
         <ImportButton onFiles={onFiles} multiple label="استلم ملفات المشرفين" style={gold} />
-        <PasteLink collapsed label="أو الصق رسائل المشرفين" action="استلم من الرسائل" onTexts={(texts) => onFiles(texts.map((text, i) => ({ name: `رابط ${i + 1}`, text })))} />
+        <PasteLink collapsed label="أو الصق رسائل المشرفين" action="استلم من الرسائل" onFiles={onFiles} />
         <p className="fajr-hint text-center">يصلك من كل مشرف رابط، تضغطه في واتساب فتفتح الأداة. وكل رسالة تحمل الأيام السابقة كلها، فيكفي جمعها أسبوعياً أو في نهاية الحملة.</p>
       </div>
 

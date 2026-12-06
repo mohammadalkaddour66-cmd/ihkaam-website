@@ -65,7 +65,7 @@ async function sendLink(campaign, groupId, intro) {
 
 /** المدير ← مشرف: مجموعته */
 export const sendGroupLink = (campaign, groupId) => sendLink(campaign, groupId,
-  'مجموعتك في «رجال الفجر»:\nاضغط الرابط، فتفتح الأداة وتعرض مجموعتك، ثم اضغط «استلمها على هذا الجهاز».')
+  'مجموعتك في «رجال الفجر»:\nاضغط الرابط، فتفتح الأداة وتعرض مجموعتك، ثم اضغط «استلمها على هذا الجهاز»، أو «طبّق» إن كانت المجموعة عندك.')
 
 /** المشرف ← المدير: تسجيله. يضغطه المدير على جواله فيُدمج */
 export const sendReportLink = (campaign) => sendLink(campaign, undefined,

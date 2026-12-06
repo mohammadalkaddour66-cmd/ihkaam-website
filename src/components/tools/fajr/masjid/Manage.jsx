@@ -83,7 +83,7 @@ export default function Manage({ role, campaign, today, backupAt, offline, openG
               <span className="fm-set-ico"><Download size={19} aria-hidden /></span>
               <span className="min-w-0 flex-1"><b>استلام ملف من المدير</b><small>أسماء جديدة أو مجموعة أخرى</small></span>
             </ImportButton>
-            <PasteLink collapsed onTexts={(texts) => onFiles(texts.map((text) => ({ name: 'رابط المدير', text })))} />
+            <PasteLink collapsed onFiles={onFiles} />
           </li>
         )}
         {!supervisor && <SettingRow icon={Award} title="الشهادات" value={`الأبطال: ${heroes(campaign).length}`} onClick={() => open('certs')} />}
